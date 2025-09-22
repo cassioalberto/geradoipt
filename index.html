@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPTV Premium - Sistema Completo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff3366;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --gray-light: #adb5bd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #6a11cb, #2575fc, #6a11cb);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 3s linear infinite;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            margin-bottom: 30px;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(106, 17, 203, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            z-index: -1;
+        }
+
+        .generator-container {
+            max-width: 900px;
+            display: none;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #6a11cb, #2575fc, #6a11cb);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 3s linear infinite;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .form-header p {
+            color: var(--gray-light);
+            font-size: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.3);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: var(--gray-light);
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus + i {
+            color: var(--primary);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember input {
+            margin-right: 8px;
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .form-button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            animation: buttonShine 2s infinite;
+        }
+
+        .form-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.6);
+        }
+
+        .form-button:active {
+            transform: translateY(0);
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: var(--gray-light);
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .separator span {
+            padding: 0 15px;
+            font-size: 0.9rem;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .facebook-btn:hover {
+            background: #3b5998;
+        }
+
+        .google-btn:hover {
+            background: #db4a39;
+        }
+
+        .twitter-btn:hover {
+            background: #1da1f2;
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--gray-light);
+        }
+
+        .switch-form a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .switch-form a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+        }
+
+        .alert i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .alert-error {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .alert-success {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .password-weak .password-strength-bar {
+            background: var(--danger);
+            width: 33%;
+        }
+
+        .password-medium .password-strength-bar {
+            background: orange;
+            width: 66%;
+        }
+
+        .password-strong .password-strength-bar {
+            background: var(--success);
+            width: 100%;
+        }
+
+        .password-strength-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .terms input {
+            margin-right: 10px;
+            margin-top: 3px;
+            accent-color: var(--primary);
+        }
+
+        .terms label {
+            color: var(--gray-light);
+            line-height: 1.5;
+        }
+
+        .terms a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        #registerForm {
+            display: none;
+        }
+
+        .confirmation-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .confirmation-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-header i {
+            font-size: 3rem;
+            color: var(--success);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .confirmation-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .confirmation-details {
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--gray-light);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1), rgba(37, 117, 252, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .plan-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .plan-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        .payment-button {
+            background: linear-gradient(to right, var(--accent), #ff4b2b);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        .payment-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+        }
+
+        .payment-button i {
+            margin-left: 10px;
+        }
+
+        #confirmationSection {
+            display: none;
+        }
+
+        #loginConfirmationSection {
+            display: none;
+        }
+
+        #renewalSection {
+            display: none;
+        }
+
+        .account-status {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-pending {
+            color: orange;
+            border: 1px solid orange;
+        }
+
+        .status-active {
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .status-expired {
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .subscription-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .subscription-info h3 {
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .subscription-date {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .external-payment-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .external-payment-info i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .mercadopago-logo {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .mercadopago-logo img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        /* Estilos do Gerador de Login */
+        .app-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, var(--accent), #ff4b2b);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        .app-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+        }
+
+        .app-button i {
+            margin-right: 10px;
+        }
+
+        .generator-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .generator-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .btn-generate {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-generate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-generate:hover::before {
+            left: 100%;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.6);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        .btn-generate i {
+            margin-right: 10px;
+        }
+
+        .login-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .detail-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .detail-card h3 {
+            font-size: 1rem;
+            color: var(--gray-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-card h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .detail-card .value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            word-break: break-all;
+            min-height: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .instructions h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .instructions h2 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .steps {
+            display: grid;
+            gap: 15px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .loading-generator {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes buttonShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .login-details {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-generate {
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .form-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .plan-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IPTV Premium</h1>
+        <p>Sistema completo de acesso e geração de credenciais</p>
+    </div>
+
+    <!-- Container Principal para Login/Registro -->
+    <div class="container" id="loginContainer">
+        <!-- Formulário de Login -->
+        <form id="loginForm">
+            <div class="form-header">
+                <h2>Acessar Conta</h2>
+                <p>Entre com suas credenciais para acessar o conteúdo premium</p>
+            </div>
+
+            <div class="alert alert-error" id="loginErrorAlert">
+                <i class="fas fa-exclamation-circle"></i> <span>Usuário ou senha incorretos</span>
+            </div>
+
+            <div class="alert alert-success" id="loginSuccessAlert">
+                <i class="fas fa-check-circle"></i> <span>Cadastro realizado com sucesso! Faça login para acessar sua conta.</span>
+            </div>
+
+            <div class="input-group">
+                <label for="loginUsername">Usuário</label>
+                <input type="text" id="loginUsername" placeholder="Digite seu usuário" required>
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="loginPassword">Senha</label>
+                <input type="password" id="loginPassword" placeholder="Digite sua senha" required>
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Lembrar-me</label>
+                </div>
+                <a href="#" class="forgot-password">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="form-button">Entrar</button>
+
+            <div class="separator">
+                <span>Ou entre com</span>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn facebook-btn">
+                    <i class="fab fa-facebook-f"></i>
+                </button>
+                <button type="button" class="social-btn google-btn">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button type="button" class="social-btn twitter-btn">
+                    <i class="fab fa-twitter"></i>
+                </button>
+            </div>
+
+            <div class="switch-form">
+                <p>Não tem uma conta? <a id="showRegister">Registre-se agora</a></p>
+            </div>
+        </form>
+
+        <!-- Formulário de Registro -->
+        <form id="registerForm">
+            <div class="form-header">
+                <h2>Criar Conta</h2>
+                <p>Preencha seus dados para acessar o conteúdo premium</p>
+            </div>
+
+            <div class="alert alert-error" id="registerErrorAlert">
+                <i class="fas fa-exclamation-circle"></i> <span id="registerErrorMessage">Por favor, preencha todos os campos obrigatórios</span>
+            </div>
+
+            <div class="input-group">
+                <label for="fullname">Nome Completo *</label>
+                <input type="text" id="fullname" placeholder="Digite seu nome completo" required>
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="username">Nome de Usuário *</label>
+                <input type="text" id="username" placeholder="Escolha um nome de usuário" required>
+                <i class="fas fa-at"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" placeholder="Digite seu e-mail" required>
+                <i class="fas fa-envelope"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="phone">Telefone para Contato *</label>
+                <input type="tel" id="phone" placeholder="(00) 00000-0000" required>
+                <i class="fas fa-phone"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha *</label>
+                <input type="password" id="password" placeholder="Crie uma senha segura" required oninput="checkPasswordStrength()">
+                <i class="fas fa-lock"></i>
+                <div class="password-strength">
+                    <div class="password-strength-bar"></div>
+                </div>
+                <div class="password-strength-text" id="passwordStrengthText">Força da senha</div>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirmar Senha *</label>
+                <input type="password" id="confirmPassword" placeholder="Digite novamente sua senha" required oninput="checkPasswordMatch()">
+                <i class="fas fa-lock"></i>
+                <div id="passwordMatchText" class="password-strength-text"></div>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">Li e aceito os <a href="#">termos de uso</a> e <a href="#">política de privacidade</a> *</label>
+            </div>
+
+            <button type="submit" class="form-button">Criar Conta</button>
+
+            <div class="switch-form">
+                <p>Já tem uma conta? <a id="showLogin">Faça login agora</a></p>
+            </div>
+        </form>
+
+        <!-- Seção de Confirmação e Pagamento -->
+        <div id="confirmationSection">
+            <div class="confirmation-card">
+                <div class="confirmation-header">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Cadastro Realizado com Sucesso!</h3>
+                    <p>Confirme seus dados e prossiga para o pagamento</p>
+                </div>
+
+                <div class="confirmation-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Nome Completo:</span>
+                        <span class="detail-value" id="confirmName">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">E-mail:</span>
+                        <span class="detail-value" id="confirmEmail">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Telefone:</span>
+                        <span class="detail-value" id="confirmPhone">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Usuário:</span>
+                        <span class="detail-value" id="confirmUsername">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plan-card">
+                <h3>Plano Selecionado</h3>
+                <div class="plan-price">R$ 9,90<span>/mês</span></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Acesso a todos os canais</li>
+                    <li><i class="fas fa-check"></i> Qualidade Full HD</li>
+                    <li><i class="fas fa-check"></i> Suporte 24/7</li>
+                    <li><i class="fas fa-check"></i> Atualizações constantes</li>
+                </ul>
+
+                <div class="external-payment-info">
+                    <i class="fas fa-external-link-alt"></i>
+                    <h3>Redirecionamento para Pagamento</h3>
+                    <p>Você será redirecionado para o Mercado Pago para finalizar sua assinatura.</p>
+
+                    <div class="mercadopago-logo">
+                        <img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadopago/logo__large@2x.png" alt="Mercado Pago">
+                    </div>
+                </div>
+
+                <button class="payment-button" id="paymentButton">
+                    Prosseguir para Pagamento <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="switch-form">
+                <p>Dados incorretos? <a id="editData">Editar informações</a></p>
+            </div>
+        </div>
+
+        <!-- Seção de Confirmação de Login Após Pagamento -->
+        <div id="loginConfirmationSection">
+            <div class="form-header">
+                <h2>Confirmação de Login</h2>
+                <p>Faça login para ativar sua assinatura</p>
+            </div>
+
+            <div class="account-status status-active" id="accountStatus">
+                <i class="fas fa-check-circle"></i>
+                <p>Pagamento confirmado! Faça login para ativar sua conta</p>
+            </div>
+
+            <div class="alert alert-error" id="confirmLoginErrorAlert">
+                <i class="fas fa-exclamation-circle"></i> <span>Usuário ou senha incorretos</span>
+            </div>
+
+            <div class="alert alert-success" id="confirmLoginSuccessAlert">
+                <i class="fas fa-check-circle"></i> <span>Pagamento confirmado com sucesso! Faça login para ativar sua conta.</span>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmLoginUsername">Usuário</label>
+                <input type="text" id="confirmLoginUsername" placeholder="Digite seu usuário" required>
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmLoginPassword">Senha</label>
+                <input type="password" id="confirmLoginPassword" placeholder="Digite sua senha" required>
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <button type="button" class="form-button" id="confirmLoginButton">
+                Confirmar e Ativar Assinatura
+            </button>
+
+            <div class="switch-form">
+                <p><a id="backToRegister">Voltar para registro</a></p>
+            </div>
+        </div>
+
+        <!-- Seção de Renovação de Plano -->
+        <div id="renewalSection">
+            <div class="form-header">
+                <h2>Plano Expirado</h2>
+                <p>Seu plano de assinatura expirou. Renove para continuar acessando</p>
+            </div>
+
+            <div class="account-status status-expired" id="expiredStatus">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Seu plano expirou em <span id="expirationDateDisplay">-</span></p>
+            </div>
+
+            <div class="plan-card">
+                <h3>Renovar Plano</h3>
+                <div class="plan-price">R$ 9,90<span>/mês</span></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Acesso a todos os canais</li>
+                    <li><i class="fas fa-check"></i> Qualidade Full HD</li>
+                    <li><i class="fas fa-check"></i> Suporte 24/7</li>
+                    <li><i class="fas fa-check"></i> Atualizações constantes</li>
+                </ul>
+
+                <div class="external-payment-info">
+                    <i class="fas fa-external-link-alt"></i>
+                    <h3>Redirecionamento para Pagamento</h3>
+                    <p>Você será redirecionado para o Mercado Pago para renovar sua assinatura.</p>
+
+                    <div class="mercadopago-logo">
+                        <img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadopago/logo__large@2x.png" alt="Mercado Pago">
+                    </div>
+                </div>
+
+                <button class="payment-button" id="renewalPaymentButton">
+                    Renovar Plano <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="switch-form">
+                <p><a id="backToLoginFromRenewal">Voltar para login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container do Gerador de Login -->
+    <div class="container generator-container" id="generatorContainer">
+        <div class="form-header">
+            <h2>Gerador de Login IPTV</h2>
+            <p>Gere credenciais de acesso para sua IPTV de forma rápida e fácil</p>
+            <a href="https://iboplayer.pro/" target="_blank" class="app-button">
+                <i class="fas fa-download"></i> Baixar Aplicativo Recomendado
+            </a>
+        </div>
+
+        <div class="alert alert-success" id="successAlert">
+            <i class="fas fa-check-circle"></i> Login gerado com sucesso!
+        </div>
+
+        <div class="alert alert-error" id="errorAlert">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorMessage">Erro ao gerar login</span>
+        </div>
+
+        <div class="generator-card">
+            <button id="generateBtn" class="btn-generate">
+                <i class="fas fa-key"></i> Gerar Novo Login
+            </button>
+
+            <div class="loading-generator" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Gerando suas credenciais...</p>
+            </div>
+
+            <div class="login-details" id="loginDetails" style="display: none;">
+                <div class="detail-card">
+                    <h3><i class="fas fa-server"></i> Host/Servidor</h3>
+                    <div class="value" id="hostValue">-</div>
+                    <button class="copy-btn" data-value="hostValue">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+
+                <div class="detail-card">
+                    <h3><i class="fas fa-user"></i> Usuário</h3>
+                    <div class="value" id="userValue">-</div>
+                    <button class="copy-btn" data-value="userValue">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+
+                <div class="detail-card">
+                    <h3><i class="fas fa-lock"></i> Senha</h3>
+                    <div class="value" id="passValue">-</div>
+                    <button class="copy-btn" data-value="passValue">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> Como usar?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Clique no botão "Gerar Novo Login" para obter suas credenciais</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Copie o host, usuário e senha gerados</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Baixe o aplicativo recomendado e use as informações copiadas</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p>Desfrute de conteúdo premium!</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://iboplayer.pro/" target="_blank" class="app-button" style="margin: 0 auto; display: flex; max-width: 300px;">
+            <i class="fas fa-external-link-alt"></i> Visitar Site do Aplicativo
+        </a>
+
+        <div class="switch-form">
+            <p><a id="backToLoginFromGenerator">Voltar para login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const confirmationSection = document.getElementById('confirmationSection');
+        const loginConfirmationSection = document.getElementById('loginConfirmationSection');
+        const renewalSection = document.getElementById('renewalSection');
+        const loginContainer = document.getElementById('loginContainer');
+        const generatorContainer = document.getElementById('generatorContainer');
+        const showRegisterBtn = document.getElementById('showRegister');
+        const showLoginBtn = document.getElementById('showLogin');
+        const editDataBtn = document.getElementById('editData');
+        const loginErrorAlert = document.getElementById('loginErrorAlert');
+        const loginSuccessAlert = document.getElementById('loginSuccessAlert');
+        const registerErrorAlert = document.getElementById('registerErrorAlert');
+        const confirmLoginErrorAlert = document.getElementById('confirmLoginErrorAlert');
+        const confirmLoginSuccessAlert = document.getElementById('confirmLoginSuccessAlert');
+        const paymentButton = document.getElementById('paymentButton');
+        const renewalPaymentButton = document.getElementById('renewalPaymentButton');
+        const confirmLoginButton = document.getElementById('confirmLoginButton');
+        const backToRegister = document.getElementById('backToRegister');
+        const backToLoginFromRenewal = document.getElementById('backToLoginFromRenewal');
+        const backToLoginFromGenerator = document.getElementById('backToLoginFromGenerator');
+        const accountStatus = document.getElementById('accountStatus');
+        const expiredStatus = document.getElementById('expiredStatus');
+        const expirationDateDisplay = document.getElementById('expirationDateDisplay');
+
+        // Elementos de confirmação
+        const confirmName = document.getElementById('confirmName');
+        const confirmEmail = document.getElementById('confirmEmail');
+        const confirmPhone = document.getElementById('confirmPhone');
+        const confirmUsername = document.getElementById('confirmUsername');
+
+        // Elementos do Gerador
+        const generateBtn = document.getElementById('generateBtn');
+        const loading = document.getElementById('loading');
+        const loginDetails = document.getElementById('loginDetails');
+        const successAlert = document.getElementById('successAlert');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorMessage = document.getElementById('errorMessage');
+        const hostValue = document.getElementById('hostValue');
+        const userValue = document.getElementById('userValue');
+        const passValue = document.getElementById('passValue');
+        const copyButtons = document.querySelectorAll('.copy-btn');
+
+        // URL de redirecionamento para o Mercado Pago
+        const mercadoPagoUrl = "https://link.mercadopago.com.br/geradoriptv";
+
+        // URL de retorno após o pagamento
+        const currentUrl = window.location.href.split('?')[0];
+        const returnUrl = currentUrl + "?section=confirmation";
+
+        // API URL para o gerador
+        const API_URL = 'https://016c29a5-4e98-4563-868e-a54f3654a1be-00-1u9089r564xya.kirk.replit.dev/api.php';
+
+        // Funções para gerenciar usuários no localStorage
+        function saveUser(userData) {
+            // Obter usuários existentes ou criar um array vazio
+            const users = JSON.parse(localStorage.getItem('iptv_users')) || [];
+
+            // Verificar se o usuário já existe
+            const existingUserIndex = users.findIndex(user => user.username === userData.username);
+
+            if (existingUserIndex !== -1) {
+                // Atualizar usuário existente
+                users[existingUserIndex] = userData;
+            } else {
+                // Adicionar novo usuário
+                users.push(userData);
+            }
+
+            // Salvar no localStorage
+            localStorage.setItem('iptv_users', JSON.stringify(users));
+            return true;
+        }
+
+        function getUserByUsername(username) {
+            const users = JSON.parse(localStorage.getItem('iptv_users')) || [];
+            return users.find(user => user.username === username);
+        }
+
+        function updateUserStatus(username, status) {
+            const users = JSON.parse(localStorage.getItem('iptv_users')) || [];
+            const userIndex = users.findIndex(user => user.username === username);
+
+            if (userIndex !== -1) {
+                users[userIndex].status = status;
+
+                if (status === 'ativo') {
+                    users[userIndex].activationDate = new Date().toISOString();
+
+                    // Calcular data de expiração (1 mês)
+                    const expirationDate = new Date();
+                    expirationDate.setMonth(expirationDate.getMonth() + 1);
+                    users[userIndex].expirationDate = expirationDate.toISOString();
+                }
+
+                localStorage.setItem('iptv_users', JSON.stringify(users));
+                return true;
+            }
+
+            return false;
+        }
+
+        // Verificar se o plano do usuário expirou
+        function checkSubscriptionExpired(userData) {
+            if (!userData.expirationDate) return true;
+
+            const expirationDate = new Date(userData.expirationDate);
+            const today = new Date();
+
+            return today > expirationDate;
+        }
+
+        // Formatar data para exibição
+        function formatDate(dateString) {
+            if (!dateString) return 'Data não disponível';
+
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // Mostrar formulário de registro
+        function showRegisterForm() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            confirmationSection.style.display = 'none';
+            loginConfirmationSection.style.display = 'none';
+            renewalSection.style.display = 'none';
+            loginContainer.style.display = 'block';
+            generatorContainer.style.display = 'none';
+
+            // Atualizar a URL
+            const newUrl = currentUrl + '?section=register';
+            window.history.pushState({path: newUrl}, '', newUrl);
+        }
+
+        // Mostrar formulário de login
+        function showLoginForm() {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            confirmationSection.style.display = 'none';
+            loginConfirmationSection.style.display = 'none';
+            renewalSection.style.display = 'none';
+            loginContainer.style.display = 'block';
+            generatorContainer.style.display = 'none';
+
+            // Atualizar a URL
+            const newUrl = currentUrl + '?section=login';
+            window.history.pushState({path: newUrl}, '', newUrl);
+        }
+
+        // Mostrar seção de confirmação
+        function showConfirmationSection() {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'none';
+            confirmationSection.style.display = 'block';
+            loginConfirmationSection.style.display = 'none';
+            renewalSection.style.display = 'none';
+            loginContainer.style.display = 'block';
+            generatorContainer.style.display = 'none';
+
+            // Atualizar a URL
+            window.history.pushState({path: currentUrl}, '', currentUrl);
+        }
+
+        // Mostrar seção de confirmação de login
+        function showLoginConfirmationSection() {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'none';
+            confirmationSection.style.display = 'none';
+            loginConfirmationSection.style.display = 'block';
+            renewalSection.style.display = 'none';
+            loginContainer.style.display = 'block';
+            generatorContainer.style.display = 'none';
+
+            // Atualizar a URL
+            const newUrl = currentUrl + '?section=confirmation';
+            window.history.pushState({path: newUrl}, '', newUrl);
+
+            // Verificar se há dados de usuário salvos
+            const savedUserData = localStorage.getItem('iptv_current_user');
+
+            if (savedUserData) {
+                const userData = JSON.parse(savedUserData);
+
+                // Preencher automaticamente o nome de usuário se disponível
+                document.getElementById('confirmLoginUsername').value = userData.username || '';
+
+                accountStatus.innerHTML = '<i class="fas fa-check-circle"></i><p>Pagamento confirmado! Faça login para ativar sua conta</p>';
+                accountStatus.classList.remove('status-pending');
+                accountStatus.classList.add('status-active');
+
+                // Mostrar mensagem de sucesso
+                confirmLoginSuccessAlert.style.display = 'flex';
+            } else {
+                accountStatus.innerHTML = '<i class="fas fa-clock"></i><p>Pagamento pendente! Faça login após confirmar o pagamento.</p>';
+                accountStatus.classList.remove('status-active');
+                accountStatus.classList.add('status-pending');
+            }
+        }
+
+        // Mostrar seção de renovação
+        function showRenewalSection(userData) {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'none';
+            confirmationSection.style.display = 'none';
+            loginConfirmationSection.style.display = 'none';
+            renewalSection.style.display = 'block';
+            loginContainer.style.display = 'block';
+            generatorContainer.style.display = 'none';
+
+            // Preencher data de expiração
+            expirationDateDisplay.textContent = formatDate(userData.expirationDate);
+
+            // Salvar usuário atual para referência
+            localStorage.setItem('iptv_current_user', JSON.stringify(userData));
+        }
+
+        // Mostrar gerador de login
+        function showGenerator() {
+            loginContainer.style.display = 'none';
+            generatorContainer.style.display = 'block';
+
+            // Gerar credenciais automaticamente ao mostrar o gerador
+            generateLogin();
+        }
+
+        // Função para copiar texto para a área de transferência
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        // Função para gerar login (simulação)
+        async function generateLogin() {
+            // Mostrar loading e esconder detalhes
+            loading.style.display = 'block';
+            loginDetails.style.display = 'none';
+            successAlert.style.display = 'none';
+            errorAlert.style.display = 'none';
+            generateBtn.disabled = true;
+
+            try {
+                // Simular uma requisição à API
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Dados simulados (substituir por API real)
+                const data = {
+                    success: true,
+                    data: {
+                        host: "iptv-premium.com",
+                        usuario: "user" + Math.floor(Math.random() * 10000),
+                        senha: "pass" + Math.floor(Math.random() * 10000)
+                    }
+                };
+
+                if (data.success) {
+                    // Preencher os dados
+                    hostValue.textContent = data.data.host;
+                    userValue.textContent = data.data.usuario;
+                    passValue.textContent = data.data.senha;
+
+                    // Mostrar detalhes
+                    setTimeout(() => {
+                        loading.style.display = 'none';
+                        loginDetails.style.display = 'grid';
+                        successAlert.style.display = 'flex';
+                        generateBtn.disabled = false;
+                    }, 500);
+                } else {
+                    throw new Error(data.error || 'Erro desconhecido');
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                errorMessage.textContent = error.message;
+                errorAlert.style.display = 'flex';
+                generateBtn.disabled = false;
+            }
+        }
+
+        // Event listeners
+        showRegisterBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterForm();
+        });
+
+        showLoginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        editDataBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            confirmationSection.style.display = 'none';
+            registerForm.style.display = 'block';
+        });
+
+        backToRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterForm();
+        });
+
+        backToLoginFromRenewal.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        backToLoginFromGenerator.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        // Validação do formulário de login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Verificar se há dados de usuário salvos
+            const userData = getUserByUsername(username);
+
+            if (userData && password === userData.password) {
+                if (userData.status === 'ativo') {
+                    // Verificar se a assinatura expirou
+                    if (checkSubscriptionExpired(userData)) {
+                        // Atualizar status para expirado
+                        userData.status = 'expirado';
+                        saveUser(userData);
+
+                        // Mostrar tela de renovação
+                        showRenewalSection(userData);
+                        return;
+                    }
+
+                    // Login bem-sucedido - Redirecionar para o Gerador
+                    loginForm.querySelector('.form-button').innerHTML = '<span class="loading"></span> Entrando...';
+                    loginForm.querySelector('.form-button').disabled = true;
+
+                    setTimeout(() => {
+                        showGenerator();
+                    }, 1000);
+                } else if (userData.status === 'expirado') {
+                    // Mostrar tela de renovação
+                    showRenewalSection(userData);
+                } else {
+                    loginErrorAlert.querySelector('span').textContent = 'Sua conta ainda não foi ativada. Complete o processo de pagamento.';
+                    loginErrorAlert.style.display = 'flex';
+                    setTimeout(() => {
+                        loginErrorAlert.style.display = 'none';
+                    }, 3000);
+                }
+            } else {
+                loginErrorAlert.querySelector('span').textContent = 'Usuário ou senha incorretos';
+                loginErrorAlert.style.display = 'flex';
+                setTimeout(() => {
+                    loginErrorAlert.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Validação do formulário de registro
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validar todos os campos
+            const fullname = document.getElementById('fullname').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!fullname || !username || !email || !phone || !password || !confirmPassword) {
+                registerErrorAlert.style.display = 'flex';
+                setTimeout(() => {
+                    registerErrorAlert.style.display = 'none';
+                }, 3000);
+                return;
+            }
+
+            // Verificar se as senhas coincidem
+            if (password !== confirmPassword) {
+                document.getElementById('registerErrorMessage').textContent = 'As senhas não coincidem';
+                registerErrorAlert.style.display = 'flex';
+                setTimeout(() => {
+                    registerErrorAlert.style.display = 'none';
+                }, 3000);
+                return;
+            }
+
+            // Verificar se os termos foram aceitos
+            if (!terms) {
+                document.getElementById('registerErrorMessage').textContent = 'Você deve aceitar os termos de uso';
+                registerErrorAlert.style.display = 'flex';
+                setTimeout(() => {
+                    registerErrorAlert.style.display = 'none';
+                }, 3000);
+                return;
+            }
+
+            // Salvar dados do usuário (status: pendente)
+            const userData = {
+                fullname,
+                username,
+                email,
+                phone,
+                password,
+                status: 'pendente',
+                registrationDate: new Date().toISOString()
+            };
+
+            // Salvar usuário no sistema
+            saveUser(userData);
+
+            // Salvar usuário atual para referência
+            localStorage.setItem('iptv_current_user', JSON.stringify(userData));
+
+            // Preencher dados de confirmação
+            confirmName.textContent = fullname;
+            confirmEmail.textContent = email;
+            confirmPhone.textContent = phone;
+            confirmUsername.textContent = username;
+
+            // Mostrar seção de confirmação
+            showConfirmationSection();
+        });
+
+        // Redirecionar para página de pagamento do Mercado Pago
+        paymentButton.addEventListener('click', function() {
+            // Salvar timestamp do pagamento
+            const paymentData = {
+                initiated: new Date().toISOString(),
+                returnUrl: returnUrl
+            };
+            localStorage.setItem('iptv_paymentData', JSON.stringify(paymentData));
+
+            // Redirecionar para o Mercado Pago
+            window.location.href = mercadoPagoUrl + "?callback_url=" + encodeURIComponent(returnUrl);
+        });
+
+        // Redirecionar para página de renovação do Mercado Pago
+        renewalPaymentButton.addEventListener('click', function() {
+            // Salvar timestamp do pagamento
+            const paymentData = {
+                initiated: new Date().toISOString(),
+                returnUrl: returnUrl,
+                renewal: true
+            };
+            localStorage.setItem('iptv_paymentData', JSON.stringify(paymentData));
+
+            // Redirecionar para o Mercado Pago
+            window.location.href = mercadoPagoUrl + "?callback_url=" + encodeURIComponent(returnUrl);
+        });
+
+        // Confirmar login após pagamento
+        confirmLoginButton.addEventListener('click', function() {
+            const username = document.getElementById('confirmLoginUsername').value;
+            const password = document.getElementById('confirmLoginPassword').value;
+
+            // Verificar se há dados de usuário salvos
+            const userData = getUserByUsername(username);
+
+            if (!userData) {
+                confirmLoginErrorAlert.querySelector('span').textContent = 'Dados de usuário não encontrados. Por favor, faça o registro novamente.';
+                confirmLoginErrorAlert.style.display = 'flex';
+                setTimeout(() => {
+                    confirmLoginErrorAlert.style.display = 'none';
+                }, 3000);
+                return;
+            }
+
+            // Verificar se é o usuário registrado
+            if (username === userData.username && password === userData.password) {
+                // Ativar assinatura
+                confirmLoginButton.innerHTML = '<span class="loading"></span> Ativando...';
+                confirmLoginButton.disabled = true;
+
+                // Atualizar status no sistema
+                updateUserStatus(username, 'ativo');
+
+                setTimeout(() => {
+                    // Redirecionar para o gerador de login após ativação
+                    showGenerator();
+                }, 1000);
+            } else {
+                confirmLoginErrorAlert.querySelector('span').textContent = 'Usuário ou senha incorretos';
+                confirmLoginErrorAlert.style.display = 'flex';
+                setTimeout(() => {
+                    confirmLoginErrorAlert.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Botão de gerar login
+        generateBtn.addEventListener('click', generateLogin);
+
+        // Botões de copiar
+        copyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const valueId = this.getAttribute('data-value');
+                const valueElement = document.getElementById(valueId);
+                copyToClipboard(valueElement.textContent);
+
+                // Feedback visual
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+
+        // Função para verificar a força da senha
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.querySelector('.password-strength-bar');
+            const strengthText = document.getElementById('passwordStrengthText');
+            const inputGroup = document.getElementById('password').parentElement;
+
+            // Remover classes anteriores
+            inputGroup.classList.remove('password-weak', 'password-medium', 'password-strong');
+
+            if (password.length === 0) {
+                strengthText.textContent = 'Força da senha';
+                return;
+            }
+
+            // Verificar a força da senha
+            let strength = 0;
+
+            // Se a senha tem pelo menos 8 caracteres
+            if (password.length >= 8) strength += 1;
+
+            // Se contém letras minúsculas e maiúsculas
+            if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) strength += 1;
+
+            // Se contém números
+            if (password.match(/([0-9])/)) strength += 1;
+
+            // Se contém caracteres especiais
+            if (password.match(/([!,@,#,$,%,^,&,*,?,_,~])/)) strength += 1;
+
+            // Atualizar a barra e o texto
+            if (strength <= 2) {
+                inputGroup.classList.add('password-weak');
+                strengthText.textContent = 'Fraca';
+                strengthText.style.color = 'var(--danger)';
+            } else if (strength === 3) {
+                inputGroup.classList.add('password-medium');
+                strengthText.textContent = 'Média';
+                strengthText.style.color = 'orange';
+            } else {
+                inputGroup.classList.add('password-strong');
+                strengthText.textContent = 'Forte';
+                strengthText.style.color = 'var(--success)';
+            }
+        }
+
+        // Função para verificar se as senhas coincidem
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const matchText = document.getElementById('passwordMatchText');
+
+            if (confirmPassword.length === 0) {
+                matchText.textContent = '';
+                return;
+            }
+
+            if (password === confirmPassword) {
+                matchText.textContent = 'Senhas coincidem';
+                matchText.style.color = 'var(--success)';
+            } else {
+                matchText.textContent = 'Senhas não coincidem';
+                matchText.style.color = 'var(--danger)';
+            }
+        }
+
+        // Verificar parâmetros da URL ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const section = urlParams.get('section');
+            const success = urlParams.get('success');
+
+            if (section === 'register') {
+                showRegisterForm();
+            } else if (section === 'confirmation') {
+                // Quando o usuário retorna do Mercado Pago
+                showLoginConfirmationSection();
+
+                // Mostrar mensagem de sucesso
+                confirmLoginSuccessAlert.style.display = 'flex';
+            } else if (section === 'generator') {
+                // Mostrar o gerador diretamente
+                showGenerator();
+            } else {
+                showLoginForm();
+
+                // Mostrar mensagem de sucesso se acabou de ativar a conta
+                if (success === 'true') {
+                    loginSuccessAlert.style.display = 'flex';
+                    setTimeout(() => {
+                        loginSuccessAlert.style.display = 'none';
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
